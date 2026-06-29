@@ -1,0 +1,928 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>彩票中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- React 引入 -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/babel-standalone@6.26.0/babel.min.js"></script>
+
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#dae2fd",
+                    "primary": "#ffecb9",
+                    "secondary-fixed": "#ffdadb",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "background": "#051424",
+                    "secondary": "#ffb2b7",
+                    "on-tertiary-fixed": "#131b2e",
+                    "inverse-surface": "#d4e4fa",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#6c5700",
+                    "on-background": "#d4e4fa",
+                    "tertiary": "#e8ecff",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#051424",
+                    "inverse-on-surface": "#233143",
+                    "on-primary": "#3c2f00",
+                    "on-secondary-fixed-variant": "#92002a",
+                    "on-surface-variant": "#d1c6ab",
+                    "surface-container-low": "#0d1c2d",
+                    "tertiary-container": "#c9d0ea",
+                    "on-surface": "#d4e4fa",
+                    "primary-fixed": "#ffe083",
+                    "surface-tint": "#eec200",
+                    "surface-container-lowest": "#010f1f",
+                    "on-tertiary": "#283044",
+                    "primary-container": "#facc15",
+                    "surface-container": "#122131",
+                    "on-primary-fixed-variant": "#574500",
+                    "on-secondary-fixed": "#40000d",
+                    "surface-variant": "#273647",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#1c2b3c",
+                    "secondary-fixed-dim": "#ffb2b7",
+                    "on-secondary": "#67001b",
+                    "secondary-container": "#b50036",
+                    "outline": "#9a9078",
+                    "primary-fixed-dim": "#eec200",
+                    "on-primary-fixed": "#231b00",
+                    "on-secondary-container": "#ffc2c4",
+                    "surface-container-highest": "#273647",
+                    "surface-bright": "#2c3a4c",
+                    "on-tertiary-container": "#51596f",
+                    "on-error": "#690005",
+                    "inverse-primary": "#735c00",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#4d4632",
+                    "surface": "#051424"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "card-padding": "24px",
+                    "container-margin": "24px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-mono": ["JetBrains Mono"],
+                    "number-xl": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "number-xl": ["28px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top right, #122131 0%, #051424 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .number-glow-yellow {
+            box-shadow: 0 0 15px rgba(238, 194, 0, 0.4);
+        }
+        .number-glow-coral {
+            box-shadow: 0 0 15px rgba(255, 178, 183, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-base { font-size: 0.75rem !important }
+        .new-gap { gap:0.54rem !important }
+        .new-padding { padding: 12px 0 0 !important; border-top: 1px dashed #666; }
+    </style>
+</head>
+<body class="text-on-surface font-body-sm overflow-x-hidden selection:bg-primary selection:text-on-primary">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface/50 backdrop-blur-xl border-b border-white/10 shadow-md shadow-primary/10">
+        <div class="flex items-center gap-4">
+            <button class="active:scale-95 transition-transform hover:opacity-80">
+            <span class="material-symbols-outlined text-primary">menu</span>
+            </button>
+            <h1 class="font-headline-md text-headline-md font-bold tracking-tight text-primary">彩票中心</h1>
+        </div>
+        <button class="active:scale-95 transition-transform hover:opacity-80">
+            <span class="material-symbols-outlined text-primary">account_circle</span>
+        </button>
+    </header>
+<main class="pb-32 mt-16 px-gutter flex flex-col items-center justify-center min-h-screen">
+
+    <!-- React 渲染容器 -->
+    <div id="root"></div>
+
+
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface-container/80 backdrop-blur-2xl border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.4)] rounded-t-xl">
+    <a class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_8px_rgba(238,194,0,0.5)] active:scale-90 transition-transform duration-200" href="#">
+        <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">casino</span>
+        <span class="font-label-mono text-label-mono mt-1">预测结果</span>
+    </a>
+    <a href="./history.html" class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary/80 transition-colors active:scale-90 transition-transform duration-200" href="#">
+        <span class="material-symbols-outlined">history</span>
+        <span class="font-label-mono text-label-mono mt-1">历史开奖</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary/80 transition-colors active:scale-90 transition-transform duration-200" href="#">
+        <span class="material-symbols-outlined">query_stats</span>
+        <span class="font-label-mono text-label-mono mt-1">数据分析</span>
+    </a>
+</nav>
+
+<!-- 预测数据内联（从 predictList.json 同步内容，避免 file:// CORS） -->
+<script>
+    window.__predictList = [
+        {
+            "expect": "2026173",
+            "predictList": "05,08,12,15,19,22,26,28,31,33,37,39,41,44,46,49"
+        },
+        {
+            "expect": "2026172",
+            "predictList": "04,26,17,29,31,25,13,24,28,32,35,37,41,43,47,49"
+        },
+        {
+            "expect": "2026168",
+            "predictList": "03,07,11,15,20,24,27,30,33,36,39,42,45,47,48,49"
+        },
+        {
+            "expect": "2026167",
+            "predictList": "04,08,13,17,21,25,29,31,35,38,40,43,44,46,48,49"
+        }
+    ];
+</script>
+<script>
+    (function () {
+        var CACHE_KEY = 'aomen_history_data';
+        var CACHE_TIME_KEY = 'aomen_history_cache_time';
+        var CACHE_TTL = 10 * 60 * 1000; // 10分钟
+        var API_URL = 'https://history.macaumarksix.com/history/macaujc2/y/2026';
+
+        function notifyReact(data) {
+            window.__historyData = data;
+            window.__historyDataReady = true;
+            // 触发自定义事件，通知 React 数据就绪
+            document.dispatchEvent(new CustomEvent('historyDataReady'));
+        }
+
+        // 尝试读缓存
+        try {
+            var cached = localStorage.getItem(CACHE_KEY);
+            var cachedTime = localStorage.getItem(CACHE_TIME_KEY);
+            if (cached && cachedTime && Date.now() - Number(cachedTime) < CACHE_TTL) {
+                notifyReact(JSON.parse(cached));
+                return;
+            }
+        } catch (e) { /* ignore */ }
+
+        // 发起 XHR 请求
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', API_URL, true);
+        xhr.timeout = 10000;
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                try {
+                    var json = JSON.parse(xhr.responseText);
+                    if (json.result && Array.isArray(json.data)) {
+                        try {
+                            localStorage.setItem(CACHE_KEY, JSON.stringify(json.data));
+                            localStorage.setItem(CACHE_TIME_KEY, String(Date.now()));
+                        } catch (e) { /* storage full, ignore */ }
+                        notifyReact(json.data);
+                        return;
+                    }
+                } catch (e) { /* parse error */ }
+            }
+            notifyReact([]);
+        };
+        xhr.onerror = xhr.ontimeout = function () { notifyReact([]); };
+        xhr.send();
+    })();
+</script>
+
+<!-- ============================================================
+     澳门彩下期推荐算法 v2
+     修正：高频排除只统计"特别号"位置出现次数
+     时机：23点后且 predictList 无下一期时才生成
+     ============================================================ -->
+<script>
+(function () {
+    var PREDICT_CACHE_KEY = 'amc_prediction';
+
+    // ── 工具函数 ─────────────────────────────────────────────────
+
+    // 解析单条开奖：正码(前6) + 特别号(第7)
+    function parseCode(item) {
+        var parts  = item.openCode.split(',').map(function (c) { return parseInt(c, 10); });
+        var zParts = item.zodiac.split(',');
+        return { normals: parts.slice(0, 6), special: parts[6], specialZodiac: (zParts[6] || '').trim() };
+    }
+
+    // 从历史数据反推 1-49 号码→生肖映射
+    function buildZodiacMap(historyData) {
+        var map = {};
+        historyData.forEach(function (item) {
+            var codes = item.openCode.split(','), zodiacs = item.zodiac.split(',');
+            codes.forEach(function (c, i) {
+                var n = parseInt(c, 10);
+                if (n >= 1 && n <= 49 && zodiacs[i] && !map[n]) map[n] = zodiacs[i].trim();
+            });
+        });
+        var order = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+        var baseN = null, baseIdx = -1;
+        for (var n = 1; n <= 49; n++) { if (map[n]) { baseN = n; baseIdx = order.indexOf(map[n]); break; } }
+        if (baseN !== null) {
+            for (var i = 1; i <= 49; i++) {
+                if (!map[i]) map[i] = order[((baseIdx + ((i - baseN) % 12 + 12) % 12)) % 12];
+            }
+        }
+        return map;
+    }
+
+    // ★ 只统计"特别号"位置出现次数（高频排除用）
+    function buildSpecialFreqMap(historyData) {
+        var freq = {};
+        for (var i = 1; i <= 49; i++) freq[i] = 0;
+        historyData.forEach(function (item) {
+            var s = parseCode(item).special;
+            if (s >= 1 && s <= 49) freq[s]++;
+        });
+        return freq;
+    }
+
+    // 每个号码在"特别号"位置的遗漏期数（historyData 已降序）
+    function buildMissMap(historyData) {
+        var total = historyData.length;
+        var miss  = {};
+        for (var i = 1; i <= 49; i++) miss[i] = total;
+        historyData.forEach(function (item, idx) {
+            var s = parseCode(item).special;
+            if (s >= 1 && s <= 49 && miss[s] === total) miss[s] = idx;
+        });
+        return miss;
+    }
+
+    // 近 n 期特别号列表
+    function recentSpecials(historyData, n) {
+        return historyData.slice(0, n).map(function (item) { return parseCode(item).special; });
+    }
+
+    // 近 n 期特别号生肖频率
+    function zodiacFreqRecent(historyData, n, zodiacMap) {
+        var freq = {};
+        historyData.slice(0, n).forEach(function (item) {
+            var z = zodiacMap[parseCode(item).special] || '?';
+            freq[z] = (freq[z] || 0) + 1;
+        });
+        return freq;
+    }
+
+    // 某生肖在特别号连续未出现期数
+    function zodiacStreakMiss(historyData, zodiac, zodiacMap) {
+        for (var i = 0; i < historyData.length; i++) {
+            if ((zodiacMap[parseCode(historyData[i]).special] || '?') === zodiac) return i;
+        }
+        return historyData.length;
+    }
+
+    // 时机判断：UTC+8 已到 23 点
+    function isAfter23() {
+        var utc8 = new Date(Date.now() + 8 * 3600000);
+        return utc8.getUTCHours() >= 23;
+    }
+
+    // ── 主推荐函数 ────────────────────────────────────────────────
+    function generatePrediction(historyData, predictList) {
+        if (!historyData || historyData.length < 2) return null;
+
+        var sorted     = historyData.slice().sort(function (a, b) { return Number(b.expect) - Number(a.expect); });
+        var lastPeriod = sorted[0];
+        var nextExpect = String(Number(lastPeriod.expect) + 1);
+
+        // predictList 已有下一期 → 不覆盖
+        var manual = predictList || [];
+        if (manual.some(function (p) { return p.expect === nextExpect; })) return null;
+
+        // localStorage 有缓存 → 复用
+        try {
+            var c = JSON.parse(localStorage.getItem(PREDICT_CACHE_KEY) || 'null');
+            if (c && c['期号'] === nextExpect) return c;
+        } catch (e) {}
+
+        // 基础数据
+        var zodiacMap   = buildZodiacMap(sorted);
+        var specialFreq = buildSpecialFreqMap(sorted);
+        var missMap     = buildMissMap(sorted);
+
+        var last        = parseCode(lastPeriod);
+        var lastNormals = last.normals;
+        var lastSpecial = last.special;
+        var lastAllZ    = new Set(lastNormals.concat([lastSpecial]).map(function (n) { return zodiacMap[n] || '?'; }));
+
+        var zFreq50  = zodiacFreqRecent(sorted, 50, zodiacMap);
+        var ALL_Z    = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+        var coldZ    = new Set(ALL_Z.filter(function (z) { return zodiacStreakMiss(sorted, z, zodiacMap) >= 20; }));
+
+        var rec4 = recentSpecials(sorted, 4);
+        var oddEvenBias = null;
+        if (rec4.length >= 4) {
+            if (rec4.every(function (n) { return n % 2 === 1; })) oddEvenBias = 'odd';
+            else if (rec4.every(function (n) { return n % 2 === 0; })) oddEvenBias = 'even';
+        }
+
+        var rec20 = recentSpecials(sorted, 20), bS = 0, sS = 0, bigSmallBias = null;
+        for (var k = 0; k < rec20.length; k++) {
+            if (rec20[k] >= 25) { bS++; sS = 0; if (bS >= 5) { bigSmallBias = 'big';   break; } }
+            else                { sS++; bS = 0; if (sS >= 5) { bigSmallBias = 'small'; break; } }
+        }
+
+        var triggerInfo = {
+            排除上期特别号: lastSpecial, 排除高频号: [],
+            奇偶触发: oddEvenBias ? (oddEvenBias === 'odd' ? '奇数偏多' : '偶数偏多') : '无',
+            大小触发: bigSmallBias ? (bigSmallBias === 'big' ? '大号偏多' : '小号偏多') : '无',
+            冷门生肖: Array.from(coldZ)
+        };
+
+        // ── 打分 ─────────────────────────────────────────────────
+        var candidates = [];
+        for (var num = 1; num <= 49; num++) {
+            if (num === lastSpecial) continue;
+            // ★ 只统计特别号高频
+            if (specialFreq[num] >= 14) { triggerInfo['排除高频号'].push(num); continue; }
+
+            var score = 0;
+            var z = zodiacMap[num] || '?';
+
+            score += missMap[num] * 2;                                          // 2.1 遗漏权重
+            if (!coldZ.has(z)) {
+                score += (50 - (zFreq50[z] || 0)) * 1.5;                       // 2.2 生肖权重
+            }
+            if (oddEvenBias === 'odd'  && num % 2 === 1) score += 5;           // 2.3 奇偶
+            if (oddEvenBias === 'even' && num % 2 === 0) score += 5;
+            if (bigSmallBias === 'big'   && num >= 25) score += 3;              // 2.4 大小
+            if (bigSmallBias === 'small' && num < 25)  score += 3;
+
+            candidates.push({ num: num, score: score, zodiac: z });
+        }
+
+        // 按权重降序
+        candidates.sort(function (a, b) { return b.score - a.score; });
+
+        // ── 规则3：上期正码最多保留2个 ───────────────────────────
+        var normalCount = 0;
+        candidates = candidates.filter(function (c) {
+            if (lastNormals.indexOf(c.num) !== -1) {
+                if (normalCount < 2) { normalCount++; return true; }
+                return false;
+            }
+            return true;
+        });
+
+        // ── 规则4：冷门生肖每个最多1个 ──
+        var coldKept = {};
+        candidates = candidates.filter(function (c) {
+            if (coldZ.has(c.zodiac)) {
+                if (!coldKept[c.zodiac]) { coldKept[c.zodiac] = true; return true; }
+                return false;
+            }
+            return true;
+        });
+
+        // 取前16
+        var result = candidates.slice(0, 16);
+
+        // ── 规则5：生肖总数 ≤ 8（移除后立即从 candidates 补位保持16个）─
+        for (var iter = 0; iter < 200; iter++) {
+            var zSet5 = new Set(result.map(function (c) { return c.zodiac; }));
+            if (zSet5.size <= 8) break;
+            // 找末尾"同生肖还有其他代表"的最低权重号码移除
+            var removed5 = false;
+            for (var ri = result.length - 1; ri >= 0; ri--) {
+                var rz5 = result[ri].zodiac;
+                if (result.filter(function (c) { return c.zodiac === rz5; }).length > 1) {
+                    result.splice(ri, 1);
+                    removed5 = true;
+                    break;
+                }
+            }
+            if (!removed5) break;
+            // 补位：优先补同生肖已在 result 中的号码（不新增生肖种类）
+            var currentZ = new Set(result.map(function (c) { return c.zodiac; }));
+            var filled5 = false;
+            for (var fi = 0; fi < candidates.length && !filled5; fi++) {
+                var fc = candidates[fi];
+                if (result.some(function (r) { return r.num === fc.num; })) continue;
+                if (!currentZ.has(fc.zodiac)) continue;
+                result.push(fc);
+                filled5 = true;
+            }
+            // 放宽：实在补不到同生肖，随便补一个
+            if (!filled5) {
+                for (var fi2 = 0; fi2 < candidates.length && !filled5; fi2++) {
+                    var fc2 = candidates[fi2];
+                    if (result.some(function (r) { return r.num === fc2.num; })) continue;
+                    result.push(fc2);
+                    filled5 = true;
+                }
+            }
+        }
+
+        // ── 规则6：上期生肖在推荐中最多2只（移除后补位）────────
+        for (var iter2 = 0; iter2 < 200; iter2++) {
+            var lastZNums = result.filter(function (c) { return lastAllZ.has(c.zodiac); });
+            var lastZSet  = new Set(lastZNums.map(function (c) { return c.zodiac; }));
+            if (lastZSet.size <= 2) break;
+            var zMaxScore = {};
+            lastZNums.forEach(function (c) {
+                if (!zMaxScore[c.zodiac] || c.score > zMaxScore[c.zodiac]) zMaxScore[c.zodiac] = c.score;
+            });
+            var keepZ = new Set(
+                Array.from(lastZSet).sort(function (a, b) { return zMaxScore[b] - zMaxScore[a]; }).slice(0, 2)
+            );
+            var toRemove = lastZNums
+                .filter(function (c) { return !keepZ.has(c.zodiac); })
+                .sort(function (a, b) { return a.score - b.score; })[0];
+            if (!toRemove) break;
+            result = result.filter(function (c) { return c.num !== toRemove.num; });
+            // 补位：优先非上期生肖
+            var filled6 = false;
+            for (var ci = 0; ci < candidates.length && !filled6; ci++) {
+                var cand = candidates[ci];
+                if (result.some(function (r) { return r.num === cand.num; })) continue;
+                if (lastAllZ.has(cand.zodiac)) continue;
+                result.push(cand);
+                filled6 = true;
+            }
+            // 放宽：上期生肖也补（下轮继续检查）
+            if (!filled6) {
+                for (var ci2 = 0; ci2 < candidates.length && !filled6; ci2++) {
+                    var cand2 = candidates[ci2];
+                    if (result.some(function (r) { return r.num === cand2.num; })) continue;
+                    result.push(cand2);
+                    filled6 = true;
+                }
+            }
+        }
+
+        // 保底：确保最终16个
+        for (var bi = 0; bi < candidates.length && result.length < 16; bi++) {
+            var bc = candidates[bi];
+            if (!result.some(function (r) { return r.num === bc.num; })) result.push(bc);
+        }
+
+        var finalNums = result
+            .slice(0, 16)
+            .map(function (c) { return c.num; })
+            .sort(function (a, b) { return a - b; });
+
+        var cacheObj = {
+            '期号': nextExpect,
+            '生成时间': new Date().toISOString(),
+            '推荐号码': finalNums,
+            '推荐数量': finalNums.length,
+            '触发规则': triggerInfo
+        };
+
+        try { localStorage.setItem(PREDICT_CACHE_KEY, JSON.stringify(cacheObj)); } catch (e) {}
+
+        return cacheObj;
+    }
+
+    // 挂到全局供 React 调用
+    window.__generatePrediction = generatePrediction;
+
+    // 清除推荐缓存（供调试或强制重新生成）
+    window.__clearPredictCache = function () {
+        try { localStorage.removeItem(PREDICT_CACHE_KEY); } catch (e) {}
+    };
+
+    // 清除旧的错误缓存（推荐号码为空的记录）
+    try {
+        var old = JSON.parse(localStorage.getItem(PREDICT_CACHE_KEY) || 'null');
+        if (old && (!old['推荐号码'] || old['推荐号码'].length === 0)) {
+            localStorage.removeItem(PREDICT_CACHE_KEY);
+        }
+    } catch (e) {}
+
+    // 导出 predictList.json
+    window.__exportPrediction = function () {
+        try {
+            var all = [];
+            var raw = localStorage.getItem(PREDICT_CACHE_KEY);
+            if (raw) {
+                var obj = JSON.parse(raw);
+                all.push({
+                    expect: obj['期号'],
+                    predictList: obj['推荐号码'].map(function (n) {
+                        return String(n).padStart(2, '0');
+                    }).join(',')
+                });
+            }
+            // 合并已有的手动预测数据
+            var manual = window.__predictList || [];
+            manual.forEach(function (p) {
+                if (!all.find(function (a) { return a.expect === p.expect; })) {
+                    all.push(p);
+                }
+            });
+            var blob = new Blob([JSON.stringify(all, null, 4)], { type: 'application/json' });
+            var url  = URL.createObjectURL(blob);
+            var a    = document.createElement('a');
+            a.href   = url;
+            a.download = 'predictList.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        } catch (e) { alert('导出失败：' + e.message); }
+    };
+})();
+</script>
+
+<script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // ============ 数据工具 ============
+    const parseOpenCode = (item) => {
+        const codes = item.openCode.split(',');
+        const zodiacs = item.zodiac.split(',');
+        const normalNums = codes.slice(0, 6).map(Number);
+        const normalZodiacs = zodiacs.slice(0, 6);
+        const specialNum = Number(codes[6]);
+        const specialZodiac = zodiacs[6] || '';
+        return { normalNums, normalZodiacs, specialNum, specialZodiac };
+    };
+
+    // ============ 组件定义 ============
+
+    // 号码球
+    const NumberBall = ({ number, type = 'gold', size = 'sm' }) => {
+        const sizeClass = size === 'md'
+            ? 'w-8 h-8 md:w-9 md:h-9'
+            : 'w-8 h-8 md:w-9 md:h-9';
+        const isCoral = type === 'coral';
+        return (
+            <div className={`rounded-full flex items-center justify-center ${sizeClass} ${
+                isCoral
+                    ? 'bg-secondary-container border-2 border-secondary number-glow-coral'
+                    : 'bg-primary-fixed-dim border border-primary/30 number-glow-yellow'
+            }`}>
+                <span className={`font-bold text-xs md:text-sm ${isCoral ? 'text-on-secondary-container' : 'text-on-primary'}`}>
+                    {String(number).padStart(2, '0')}
+                </span>
+            </div>
+        );
+    };
+
+    // 预测号码网格
+    const NumberGrid = ({ numbers, paddingBottom, specialNum }) => (
+        <div className="grid grid-cols-8 gap-2 md:gap-3" style={{ paddingBottom: paddingBottom || 0 }}>
+            {numbers.map((num, idx) => (
+                <div key={idx} className="flex items-center justify-center">
+                    <NumberBall number={num} type={specialNum !== undefined && num === specialNum ? 'coral' : 'gold'} size="sm" />
+                </div>
+            ))}
+        </div>
+    );
+
+    // 卡片头部
+    const CardHeader = ({ title, subtitle }) => (
+        <div className="flex justify-between items-center mb-6 group/header">
+            <div className="flex flex-row gap-4">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-fixed to-surface-tint flex items-center justify-center shadow-lg shadow-primary/20">
+                    <span className="font-headline-sm text-on-primary-fixed font-bold">澳</span>
+                </div>
+                <div>
+                    <h4 className="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+                        <span className="material-symbols-outlined text-primary">auto_graph</span>{title}
+                    </h4>
+                    <p className="text-on-surface-variant font-label-mono opacity-70" style={{ fontSize: '0.875rem' }}>{subtitle}</p>
+                </div>
+            </div>
+            <a href="#" className="flex items-center justify-center p-2 rounded-full hover:bg-primary/10 transition-colors duration-300">
+                <span className="material-symbols-outlined text-primary/40 group-hover/header:text-primary transition-colors">chevron_right</span>
+            </a>
+        </div>
+    );
+
+    // 开奖号码行（正码+特码）
+    const ResultRow = ({ normalNums, normalZodiacs, specialNum, specialZodiac }) => (
+        <div className="new-padding flex flex-col items-center relative overflow-hidden group/card hover:bg-white/5 transition-colors duration-300">
+            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(238,194,0,0.05)_0%,transparent_70%)]"></div>
+            <div className="relative z-10 w-full flex items-center justify-between flex-nowrap">
+                {normalNums.map((num, idx) => (
+                    <div key={idx} className="flex flex-col items-center gap-1">
+                        <NumberBall number={num} type="gold" size="md" />
+                        <span className="text-on-surface-variant font-label-mono text-[10px] md:text-xs">{normalZodiacs[idx] || ''}</span>
+                    </div>
+                ))}
+                <div className="flex items-center opacity-40 mx-0.5">
+                    <span className="material-symbols-outlined text-on-surface text-sm">add</span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                    <NumberBall number={specialNum} type="coral" size="md" />
+                    <span className="text-on-surface-variant font-label-mono text-[10px] md:text-xs">{specialZodiac}</span>
+                </div>
+            </div>
+        </div>
+    );
+
+    // 待生成占位卡片
+    const PendingCard = ({ expect, openTime, deadline }) => {
+        const [info, setInfo] = React.useState({ msg: '', sub: '', ready: false });
+
+        React.useEffect(() => {
+            const openTs    = openTime ? new Date(openTime.replace(' ', 'T') + '+08:00').getTime() : null;
+            const deadlineTs = deadline || null;
+
+            const tick = () => {
+                const now = Date.now();
+                if (!openTs) {
+                    setInfo({ msg: '等待开奖数据', sub: '', ready: false });
+                    return;
+                }
+                if (now < openTs) {
+                    // 还没开奖，倒计到开奖时间
+                    const diff = Math.floor((openTs - now) / 1000);
+                    const h = Math.floor(diff / 3600), m = Math.floor((diff % 3600) / 60), s = diff % 60;
+                    setInfo({
+                        msg: `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`,
+                        sub: '距开奖时间',
+                        ready: false
+                    });
+                } else if (deadlineTs && now > deadlineTs) {
+                    // 超过截止时间（第二天21点）
+                    setInfo({ msg: '已超过生成窗口', sub: '请等待下次开奖后刷新', ready: false });
+                } else {
+                    // 在窗口期内，刷新即可生成
+                    setInfo({ msg: '可以生成了', sub: '请刷新页面获取推荐', ready: true });
+                }
+            };
+            tick();
+            const timer = setInterval(tick, 1000);
+            return () => clearInterval(timer);
+        }, [openTime, deadline]);
+
+        return (
+            <div className="glass-card w-full max-w-lg mt-stack-lg rounded-3xl overflow-hidden p-card-padding transition-all duration-500">
+                <CardHeader title="下期预测" subtitle={`第 ${expect} 期`} />
+                <div className="flex flex-col items-center justify-center py-6 gap-3">
+                    <span className="material-symbols-outlined text-primary/40" style={{fontSize: '40px'}}>
+                        {info.ready ? 'check_circle' : 'schedule'}
+                    </span>
+                    <div className={`px-4 py-2 rounded-full border ${info.ready ? 'bg-primary/20 border-primary/40' : 'bg-primary/10 border-primary/20'}`}>
+                        <span className="font-label-mono text-primary text-lg tracking-widest">{info.msg}</span>
+                    </div>
+                    {info.sub && (
+                        <p className="text-on-surface-variant font-label-mono text-[11px] opacity-50">{info.sub}</p>
+                    )}
+                    {!info.ready && openTime && (
+                        <p className="text-on-surface-variant font-label-mono text-[11px] opacity-40">
+                            开奖时间后至次日 21:00 自动生成
+                        </p>
+                    )}
+                </div>
+            </div>
+        );
+    };
+    const NextPredictCard = ({ expect, predictNumbers }) => (
+        <div className="glass-card w-full max-w-lg mt-stack-lg rounded-3xl overflow-hidden p-card-padding transition-all duration-500">
+            <CardHeader title="下期预测" subtitle={`第 ${expect} 期`} />
+            <NumberGrid numbers={predictNumbers} />
+        </div>
+    );
+
+    // 历史预测卡片（有历史开奖对应）
+    const HistoryPredictCard = ({ expect, predictNumbers, historyItem }) => {
+        const { normalNums, normalZodiacs, specialNum, specialZodiac } = parseOpenCode(historyItem);
+        return (
+            <div className="glass-card w-full max-w-lg rounded-3xl overflow-hidden p-card-padding transition-all duration-500" style={{ marginTop: 16 }}>
+                <CardHeader title="历史预测" subtitle={`第 ${expect} 期`} />
+                <NumberGrid numbers={predictNumbers} paddingBottom={12} specialNum={specialNum} />
+                <ResultRow
+                    normalNums={normalNums}
+                    normalZodiacs={normalZodiacs}
+                    specialNum={specialNum}
+                    specialZodiac={specialZodiac}
+                />
+            </div>
+        );
+    };
+
+    // 加载占位
+    const LoadingSkeleton = () => (
+        <div className="glass-card w-full max-w-lg mt-stack-lg rounded-3xl p-card-padding animate-pulse">
+            <div className="flex gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-white/10"></div>
+                <div className="flex-1 space-y-2 pt-1">
+                    <div className="h-4 bg-white/10 rounded w-24"></div>
+                    <div className="h-3 bg-white/10 rounded w-16"></div>
+                </div>
+            </div>
+            <div className="grid grid-cols-8 gap-2">
+                {Array.from({ length: 16 }).map((_, i) => (
+                    <div key={i} className="w-8 h-8 rounded-full bg-white/10 mx-auto"></div>
+                ))}
+            </div>
+        </div>
+    );
+
+    // ============ 主应用 ============
+    const App = () => {
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState(null);
+        const [cards, setCards] = useState([]); // { type: 'next'|'history', expect, predictNumbers, historyItem? }
+
+        useEffect(() => {
+            const init = () => {
+                try {
+                    const historyData = window.__historyData || [];
+                    const manualList  = window.__predictList || [];
+
+                    // ── 计算下期期号 ─────────────────────────────────
+                    const sortedH = historyData.slice().sort((a, b) => Number(b.expect) - Number(a.expect));
+                    const nextExpect = sortedH.length > 0
+                        ? String(Number(sortedH[0].expect) + 1)
+                        : null;
+
+                    // ── 时间判断：开奖时间之后 && 第二天21点前 ────
+                    const lastOpenTimeStr = sortedH.length > 0 ? sortedH[0].openTime : null;
+                    let canGenerate  = false;
+                    let nextDeadline = null;
+                    if (lastOpenTimeStr) {
+                        const openTs     = new Date(lastOpenTimeStr.replace(' ', 'T') + '+08:00').getTime();
+                        const nowTs      = Date.now();
+                        // 第二天 21:00 UTC+8：取开奖日当天 0点 UTC + 45小时
+                        const dayStartUtc = new Date(lastOpenTimeStr.slice(0, 10) + 'T00:00:00+08:00').getTime();
+                        nextDeadline = dayStartUtc + 45 * 3600 * 1000; // +24h + 21h
+                        canGenerate  = nowTs > openTs && nowTs < nextDeadline;
+                    }
+
+                    // ── 下一期是否已有推荐（手动或缓存） ────────────
+                    const alreadyHas = manualList.some(p => p.expect === nextExpect);
+
+                    // ── 运行算法 ─────────────────────────────────────
+                    let autoPredict = null;
+                    if (window.__generatePrediction && historyData.length > 0 && canGenerate && !alreadyHas) {
+                        const pred = window.__generatePrediction(historyData, manualList);
+                        if (pred && pred['推荐号码'] && pred['推荐号码'].length > 0) {
+                            autoPredict = {
+                                expect: pred['期号'],
+                                predictList: pred['推荐号码'].map(n => String(n).padStart(2, '0')).join(','),
+                                isAuto: true,
+                                meta: pred['触发规则']
+                            };
+                        }
+                    }
+
+                    // ── 如未在窗口期且无推荐，插入"待生成"占位 ────
+                    if (!canGenerate && !alreadyHas && nextExpect) {
+                        autoPredict = {
+                            expect: nextExpect,
+                            pending: true,
+                            openTime: lastOpenTimeStr,
+                            deadline: nextDeadline
+                        };
+                    }
+
+                    // ── 合并预测列表 ─────────────────────────────────
+                    const mergedMap = {};
+                    if (autoPredict) mergedMap[autoPredict.expect] = autoPredict;
+                    manualList.forEach(p => {
+                        if (!mergedMap[p.expect]) mergedMap[p.expect] = p;
+                    });
+                    const predictList = Object.values(mergedMap)
+                        .sort((a, b) => Number(b.expect) - Number(a.expect));
+
+                    // ── 建立历史开奖 map ─────────────────────────────
+                    const historyMap = {};
+                    historyData.forEach(item => { historyMap[item.expect] = item; });
+
+                    const result = [];
+                    predictList.forEach(pred => {
+                        if (pred.pending) {
+                            result.push({ type: 'pending', expect: pred.expect, openTime: pred.openTime, deadline: pred.deadline });
+                            return;
+                        }
+                        const nums = pred.predictList.split(',').map(s => Number(s.trim()));
+                        const historyItem = historyMap[pred.expect];
+                        if (!historyItem) {
+                            result.push({ type: 'next', expect: pred.expect, predictNumbers: nums, isAuto: !!pred.isAuto, meta: pred.meta });
+                        } else {
+                            result.push({ type: 'history', expect: pred.expect, predictNumbers: nums, historyItem });
+                        }
+                    });
+
+                    setCards(result);
+                } catch (e) {
+                    console.error(e);
+                    setError('数据处理失败，请稍后重试');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            if (window.__historyDataReady) {
+                init();
+            } else {
+                document.addEventListener('historyDataReady', init, { once: true });
+            }
+
+            return () => {
+                document.removeEventListener('historyDataReady', init);
+            };
+        }, []);
+
+        if (loading) {
+            return (
+                <div>
+                    <LoadingSkeleton />
+                    <LoadingSkeleton />
+                </div>
+            );
+        }
+
+        if (error) {
+            return (
+                <div className="glass-card w-full max-w-lg mt-stack-lg rounded-3xl p-card-padding text-center">
+                    <span className="material-symbols-outlined text-error text-4xl mb-2 block">error_outline</span>
+                    <p className="text-error">{error}</p>
+                    <button
+                        onClick={() => window.location.reload()}
+                        className="mt-4 px-6 py-2 rounded-full border border-primary/40 text-primary text-sm hover:bg-primary/10 transition-colors"
+                    >重新加载</button>
+                </div>
+            );
+        }
+
+        return (
+            <div className="w-full flex flex-col items-center">
+                {cards.map((card, idx) =>
+                    card.type === 'pending'
+                        ? <PendingCard key={idx} expect={card.expect} openTime={card.openTime} deadline={card.deadline} />
+                        : card.type === 'next'
+                        ? <NextPredictCard key={idx} expect={card.expect} predictNumbers={card.predictNumbers} isAuto={card.isAuto} meta={card.meta} />
+                        : <HistoryPredictCard key={idx} expect={card.expect} predictNumbers={card.predictNumbers} historyItem={card.historyItem} />
+                )}
+                {cards.length === 0 && (
+                    <div className="glass-card w-full max-w-lg mt-stack-lg rounded-3xl p-card-padding text-center text-on-surface-variant">
+                        暂无预测数据
+                    </div>
+                )}
+            </div>
+        );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const body = document.body;
+        
+        // Add a subtle mouse follow effect for desktop
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+            const spotlight = document.createElement('div');
+            spotlight.className = 'fixed pointer-events-none w-[600px] h-[600px] rounded-full opacity-10 blur-[120px] bg-primary z-0';
+            body.appendChild(spotlight);
+            
+            document.addEventListener('mousemove', (e) => {
+                spotlight.style.left = `${e.clientX - 300}px`;
+                spotlight.style.top = `${e.clientY - 300}px`;
+            });
+        }
+    });
+</script>
+</body>
+</html>
